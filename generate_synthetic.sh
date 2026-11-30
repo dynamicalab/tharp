@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 function create_dir() {
     if [ -d "$1" ]; then
@@ -26,7 +26,7 @@ for dim in {2..7}; do
             edgelist_name="$output_directory/graph${n}_${i}.txt"
             if [ ! -f $edgelist_name ]; then
                 echo "Generating graph ${i}/${n_graphs}"
-                python generate_hd_graph.py $edgelist_name $n $dim -s $i -b $beta -g 2.7 -k 20 --ensure-connected --info
+                python scripts/generate_hd_graph.py $edgelist_name $n $dim -s $i -b $beta -g 2.7 -k 20 --ensure-connected --info
             fi
         done
         echo ""
@@ -56,10 +56,10 @@ done
 # Synthetic graphs for Figs. 1i and S7.
 basepath=".output/dmercator_benchmark/sd_caps"
 for dim in {2..3}; do
-    output_directory="${dmercator_comm_base}/${dim}d"
+    output_directory="${base_path}/${dim}d"
     create_dir "$output_directory"
     for id in {1..50}; do
-        python scripts/generate_sd_graph.py 1000 --dim ${dim} --beta 2.5 --kappa0 8 --average-kappa 13 --ensure-connected --output ${basepath}/${dim}d/graph${id}.txt --seed ${id}
+        python scripts/generate_sd_graph.py 1000 --dim ${dim} --beta 2.5 --kappa0 8 --average-kappa 13 --ensure-connected --output ${output_directory}/graph${id}.txt --seed ${id}
     done
 done
 

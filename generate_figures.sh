@@ -2,7 +2,7 @@
 
 # Required before Fig. 1 (caching of panels i and h)
 python results/fig_dmercator_gr.py # Fig. S6
-python results/fig_dmercator_gr.py # Fig. S7
+python results/fig_dmercator_cc.py # Fig. S7
 
 python results/fig_props.py mle unif # Fig. 1
 python results/fig_props.py mle comm # Fig. S10

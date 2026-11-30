@@ -17,7 +17,7 @@ for graph_dir in "sd_unif" "sd_caps"; do
     done
 done
 
-basepath=".output/synthetic_case_study"
+basepath=".output/unif_case_study"
 for alg in "gd" "rgd" "radam" "sgd" "srgd" "sradam"; do
     echo python scripts/fit_posterior.py ${basepath}/mle/graph1000_4D.txt -a ${alg} --dims {2..10} --num-iter 100000 --save-every 1000 --mle --learning-rate-scale 0.1
     mdlgraph=${basepath}/graph1000_4D
